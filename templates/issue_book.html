@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Issue Books - EduLib</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-bg">
+  <div class="page-container">
+    <h1 class="section-title">Issue Books</h1>
+
+    <div class="form-card">
+      <form method="POST">
+        <input type="text" name="student" placeholder="Student Name" class="input-box" required>
+        <input type="text" name="enroll" placeholder="Enrollment No" class="input-box" required>
+        <input type="text" name="book_id" placeholder="Book ID (e.g. edulib001)" class="input-box" required>
+        <button type="submit" class="action-btn">Issue Book</button>
+      </form>
+      {% if message %}
+        <div class="message">{{ message }}</div>
+      {% endif %}
+    </div>
+
+    <h3 class="sub-title">Currently Issued Books</h3>
+    <table class="books-table">
+      <thead><tr><th>ID</th><th>Title</th><th>Student</th><th>Enroll</th></tr></thead>
+      <tbody>
+        {% for b in issued %}
+        <tr>
+          <td>{{ b.book_id }}</td>
+          <td>{{ b.title }}</td>
+          <td>{{ b.student }}</td>
+          <td>{{ b.enroll }}</td>
+        </tr>
+        {% endfor %}
+        {% if issued|length == 0 %}
+        <tr><td colspan="4">No books issued currently.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <div class="center-row">
+      <a href="{{ url_for('index') }}" class="small-btn">Go to Home</a>
+    </div>
+
+    <div class="footer-bar">
+      <div class="footer-inner"><span class="footer-dark">Designed by Samiksha</span></div>
+    </div>
+  </div>
+</body>
+</html>

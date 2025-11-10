@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EduLib : Smart Library Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-bg">
+  <div class="page-container">
+    <h1 class="site-title">EduLib : Smart Library Management</h1>
+
+    <div class="buttons-grid">
+      <div class="row">
+        <a href="{{ url_for('books_page') }}" class="big-btn">Books</a>
+        <a href="{{ url_for('issue_page') }}" class="big-btn">Issue Books</a>
+      </div>
+      <div class="row">
+        <a href="{{ url_for('return_page') }}" class="big-btn">Return Books</a>
+        <a href="{{ url_for('fines_page') }}" class="big-btn">Fines</a>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div class="footer-inner">
+        <span class="footer-dark">Designed by Samiksha</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

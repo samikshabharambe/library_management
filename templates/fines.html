@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fines - EduLib</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-bg">
+  <div class="page-container">
+    <h1 class="section-title">Fines</h1>
+
+    {% if message %}
+      <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <table class="fines-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Student</th><th>Enrollment No</th><th>Book Name</th><th>Book ID</th><th>Fine Paid / Pending</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in range(50) %}
+          <tr>
+            <td>{{ i+1 }}</td>
+            <td><input class="tiny-input" name="student_{{ i }}" value="{{ rows[i].student }}"></td>
+            <td><input class="tiny-input" name="enroll_{{ i }}" value="{{ rows[i].enroll }}"></td>
+            <td><input class="tiny-input" name="bookname_{{ i }}" value="{{ rows[i].book_name }}"></td>
+            <td><input class="tiny-input" name="bookid_{{ i }}" value="{{ rows[i].book_id }}"></td>
+            <td><input class="tiny-input" name="status_{{ i }}" value="{{ rows[i].status }}"></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="center-row">
+        <button type="submit" class="action-btn">Save</button>
+        <a href="{{ url_for('index') }}" class="small-btn">Go to Home</a>
+      </div>
+    </form>
+
+    <div class="footer-bar">
+      <div class="footer-inner"><span class="footer-dark">Designed by Samiksha</span></div>
+    </div>
+  </div>
+</body>
+</html>

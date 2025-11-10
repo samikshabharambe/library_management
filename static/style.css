@@ -1,0 +1,188 @@
+/* Colors per your request:
+   - page bg = light brown
+   - title = dark brown
+   - buttons/containers = dark pink
+   - footer dark brown bg with light brown text
+*/
+
+:root{
+  --page-bg: #f3e6d9;        /* light brown page */
+  --dark-brown: #4b2e05;    /* dark brown for headings */
+  --dark-pink: #b94f6d;     /* dark pink for buttons/inputs */
+  --dark-pink-hover: #a73f5a;
+  --light-brown: #f7e9db;   /* lighter text color */
+  --input-border: #bfa090;
+  --table-bg: #fff7f5;
+}
+
+* { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+
+body.page-bg {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: #333;
+}
+
+/* container centers content and adds margins */
+.page-container {
+  max-width: 1100px;
+  margin: 30px auto 80px;
+  padding: 20px;
+}
+
+/* Title */
+.site-title {
+  color: var(--dark-brown);
+  text-align: center;
+  font-size: 2.1rem;
+  margin: 10px 0 30px;
+  font-weight: 700;
+}
+
+/* Buttons grid: 2 rows with 2 buttons each */
+.buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.buttons-grid .row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+/* Big buttons style */
+.big-btn {
+  background: var(--dark-pink);
+  color: white;
+  padding: 18px 42px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  border: none;
+  display: inline-block;
+}
+
+.big-btn:hover { background: var(--dark-pink-hover); transform: translateY(-3px); }
+
+/* Section title (Books, Issue, Return, Fines) */
+.section-title {
+  color: var(--dark-brown);
+  text-align: center;
+  margin-top: 10px;
+  font-size: 1.6rem;
+}
+
+/* Table styles */
+.books-table, .fines-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 10px;
+  background: var(--table-bg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.books-table th, .books-table td,
+.fines-table th, .fines-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e6d7cc;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.books-table thead th, .fines-table thead th {
+  background: #efe0d3;
+  color: var(--dark-brown);
+  font-weight: 700;
+}
+
+/* Small centered action buttons */
+.center-row { text-align: center; margin: 18px 0; }
+.small-btn {
+  display: inline-block;
+  background: var(--dark-pink);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin: 6px;
+}
+.small-btn:hover { background: var(--dark-pink-hover); transform: translateY(-2px); }
+
+/* Form card */
+.form-card {
+  width: 420px;
+  margin: 14px auto;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(185,79,109,0.06); /* very light pink tint */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+.input-box {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+}
+
+/* Action button for forms (dark-pink) */
+.action-btn {
+  background: var(--dark-pink);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 8px;
+}
+.action-btn:hover { background: var(--dark-pink-hover); transform: translateY(-2px); }
+
+/* Tiny editable inputs for fines table */
+.tiny-input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  font-size: 0.9rem;
+}
+
+/* Message box */
+.message {
+  margin-top: 10px;
+  color: var(--dark-brown);
+  font-weight: 600;
+}
+
+/* Footer bar aligned bottom-ish */
+.footer-bar {
+  margin-top: 28px;
+  padding-top: 18px;
+  text-align: center;
+}
+.footer-inner {
+  display: inline-block;
+  background: var(--dark-brown);
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+.footer-dark {
+  color: var(--light-brown);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Responsive */
+@media (max-width: 700px){
+  .page-container { padding: 12px; }
+  .form-card { width: 92%; }
+  .big-btn { padding: 14px 22px; font-size: 1rem; }
+  .buttons-grid .row { flex-direction: column; gap: 12px; }
+}
